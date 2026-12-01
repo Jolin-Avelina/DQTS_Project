@@ -75,23 +75,24 @@ void process2()
     // this takes around 5 seconds
 }
 
+
+
 void process3()
 {
     //     Longer I/O-bound task :-
     // Read from large csv file, preferably some sort of dataset used for machine learning
     // Then write the stream to another file
-    //takes ~10 seconds to execute
-
-    char readPath[] = "C:/Users/asus/Desktop/operating system/DQTS_Project/wqedited_read.csv";
-    char writePath[] = "C:/Users/asus/Desktop/operating system/DQTS_Project/wqedited_write.csv";
+    // takes ~10 seconds to execute
+    char readPath[] = "C:/Users/asus/Desktop/operating system/DQTS_Project/process3read.csv";
+    char writePath[] = "C:/Users/asus/Desktop/operating system/DQTS_Project/process3write.csv";
 
     // file to write to
     // if it exists, empty it
-    FILE *fw = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/wqedited_write.csv","w");
+    FILE *fw = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process3write.csv", "w");
     fclose(fw);
 
     // file to be read from
-    FILE *fp = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/wqedited_read.csv", "r");
+    FILE *fp = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process3read.csv", "r");
     // Store the content of the file
     if (!fp)
     {
@@ -119,28 +120,71 @@ void process3()
 
             while (value)
             {
-                // // Column 1
-                // if (column == 0)
-                // {
-                //     printf("Name :");
-                // }
-
-                // // Column 2
-                // if (column == 1)
-                // {
-                //     printf("\tAccount No. :");
-                // }
-
-                // // Column 3
-                // if (column == 2)
-                // {
-                //     printf("\tAmount :");
-                // }
-
                 // open another file, append value then close
                 // first check if the file exists.
-                FILE *fw = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/wqedited_write.csv","a");
-                fprintf(fw,"%s\n", value);
+                FILE *fw = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process3write.csv", "a");
+                fprintf(fw, "%s\n", value);
+                fclose(fw);
+
+                value = strtok(NULL, "; ");
+                column++;
+            }
+
+            // printf("\n");
+        }
+
+        // Close the file
+        fclose(fp);
+    };
+}
+void process4()
+{
+    //     Longer I/O-bound task :-
+    // Read from large csv file, preferably some sort of dataset used for machine learning
+    // Then write the stream to another file
+    // takes ~10 seconds to execute
+
+    char readPath[] = "C:/Users/asus/Desktop/operating system/DQTS_Project/process4read.csv";
+    char writePath[] = "C:/Users/asus/Desktop/operating system/DQTS_Project/process4write.csv";
+
+    // file to write to
+    // if it exists, empty it
+    FILE *fw = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process4write.csv", "w");
+    fclose(fw);
+
+    // file to be read from
+    FILE *fp = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process4read.csv", "r");
+    // Store the content of the file
+    if (!fp)
+    {
+        printf("Can't open file!");
+    }
+    else
+    {
+        char buffer[1024];
+        char title[1024];
+        int row = 0;
+        int column = 0;
+
+        while (fgets(buffer, 2048, fp))
+        {
+            column = 0;
+            row++;
+
+            // To avoid printing of column
+            // names in file can be changed
+            // according to need
+            // if (row == 1)continue;
+
+            // Splitting the data
+            char *value = strtok(buffer, ";");
+
+            while (value)
+            {
+                // open another file, append value then close
+                // first check if the file exists.
+                FILE *fw = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process4write.csv", "a");
+                fprintf(fw, "%s\n", value);
                 fclose(fw);
 
                 value = strtok(NULL, "; ");
@@ -155,13 +199,21 @@ void process3()
     };
 }
 
+void process5(){
+    printf("%d",5);
+}
+void process6(){
+    printf("%d",6);
+}
+
+
 int main()
 {
     // https://www.geeksforgeeks.org/cpp/how-to-measure-time-taken-by-a-program-in-c/
     // printf("Hello World");
     clock_t t;
     t = clock();
-    process3();
+    process4();
     t = clock() - t;
     double time_taken = ((double)t) / CLOCKS_PER_SEC; // in seconds
 
