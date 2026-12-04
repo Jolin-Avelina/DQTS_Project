@@ -81,22 +81,26 @@ void process2()
     // this takes around 5 seconds
 }
 
+// void process3(){
+//     FILE *fw=fopen("process3read.csv","r");
+//     fclose(fw);
+
+// }
+
 void process3()
 {
     //     Longer I/O-bound task :-
     // Read from large csv file, preferably some sort of dataset used for machine learning
     // Then write the stream to another file
     // takes ~10 seconds to execute
-    char readPath[] = "C:/Users/asus/Desktop/operating system/DQTS_Project/process3read.csv";
-    char writePath[] = "C:/Users/asus/Desktop/operating system/DQTS_Project/process3write.csv";
 
     // file to write to
     // if it exists, empty it
-    FILE *fw = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process3write.csv", "w");
+    FILE *fw = fopen("process3write.csv", "w");
     fclose(fw);
 
     // file to be read from
-    FILE *fp = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process3read.csv", "r");
+    FILE *fp = fopen("process3read.csv", "r");
     // Store the content of the file
     if (!fp)
     {
@@ -109,7 +113,7 @@ void process3()
         int row = 0;
         int column = 0;
 
-        while (fgets(buffer, 2048, fp))
+        while (fgets(buffer, 1024, fp))
         {
             column = 0;
             row++;
@@ -126,7 +130,7 @@ void process3()
             {
                 // open another file, append value then close
                 // first check if the file exists.
-                FILE *fw = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process3write.csv", "a");
+                FILE *fw = fopen("process3write.csv", "a");
                 fprintf(fw, "%s\n", value);
                 fclose(fw);
 
@@ -145,16 +149,13 @@ void process4()
     // Then write the stream to another file
     // takes ~10 seconds to execute
 
-    char readPath[] = "C:/Users/asus/Desktop/operating system/DQTS_Project/process4read.csv";
-    char writePath[] = "C:/Users/asus/Desktop/operating system/DQTS_Project/process4write.csv";
-
     // file to write to
     // if it exists, empty it
-    FILE *fw = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process4write.csv", "w");
+    FILE *fw = fopen("process4write.csv", "w");
     fclose(fw);
 
     // file to be read from
-    FILE *fp = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process4read.csv", "r");
+    FILE *fp = fopen("process4read.csv", "r");
     // Store the content of the file
     if (!fp)
     {
@@ -167,7 +168,7 @@ void process4()
         int row = 0;
         int column = 0;
 
-        while (fgets(buffer, 2048, fp))
+        while (fgets(buffer, 1024, fp))
         {
             column = 0;
             row++;
@@ -184,7 +185,7 @@ void process4()
             {
                 // open another file, append value then close
                 // first check if the file exists.
-                FILE *fw = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process4write.csv", "a");
+                FILE *fw = fopen("process4write.csv", "a");
                 fprintf(fw, "%s\n", value);
                 fclose(fw);
 
@@ -200,15 +201,14 @@ void process4()
 
 void process5()
 {
-    printf("%d", 5);
     // i/o-> cpu -> i/o
     // Read from large csv (longer than 4 but shorter than 3, calculate addition and then write results to a file
 
-    FILE *fw = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process5write.csv", "w");
+    FILE *fw = fopen("process5write.csv", "w");
     fclose(fw);
     // check if file to write to exists, if yes, empty it then close it
 
-    FILE *fr = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process5read.csv", "r");
+    FILE *fr = fopen("process5read.csv", "r");
     // check if file to read to exists, if yes, open it
 
     if (!fr)
@@ -218,18 +218,18 @@ void process5()
     else
     {
         //
-        char buffer[2048];
+        char buffer[1024];
         int row = 0;
         int col = 0;
 
         // do ph to h+ conversion
         //[H⁺] = 10^(−pH)
         // open fw and write header
-        FILE *fw = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process5write.csv", "w");
+        FILE *fw = fopen("process5write.csv", "w");
         fprintf(fw, "sulfurRatio;pH;hydrogen ion mols per ml\n");
         fclose(fw);
 
-        while (fgets(buffer, 2048, fr))
+        while (fgets(buffer, 1024, fr))
         {
             /* code */
             col = 0;
@@ -251,22 +251,22 @@ void process5()
                     // sulfur ratio is free/total sulfur
                     float sulfurRatio = freeSulfur / totalSulfur;
 
-                    FILE *fw = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process5write.csv", "a");
+                    FILE *fw = fopen("process5write.csv", "a");
                     fprintf(fw, "%.2f;", sulfurRatio);
                     fclose(fw);
                 }
 
                 if (col == 9)
                 {
-                    printf("pH:");
-                    printf("%s\n", value);
+                    // printf("pH:");
+                    // printf("%s\n", value);
 
                     // convert to double value
                     float pH = strtof(value, NULL);
                     float ion = pow(10, -pH) * 1000;
 
                     // printf("%.2f\n",pH*2);
-                    FILE *fw = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process5write.csv", "a");
+                    FILE *fw = fopen("process5write.csv", "a");
                     fprintf(fw, "%.2f;%.6f\n", pH, ion);
                     fclose(fw);
                     // convert this value to double
@@ -341,7 +341,7 @@ void process6()
     // maxGold(arr);
 
     // open txt file and store it there
-    FILE *fmatrix = fopen("C:/Users/asus/Desktop/operating system/DQTS_Project/process6write.txt", "w");
+    FILE *fmatrix = fopen("process6write.txt", "w");
     fprintf(fmatrix, "The answer to this gold mine problem is %d\n", result);
     fclose(fmatrix);
 }
@@ -349,14 +349,14 @@ void process6()
 int main()
 {
     https://www.geeksforgeeks.org/cpp/how-to-measure-time-taken-by-a-program-in-c/
-    printf("Hello World");
+    printf("Hello World!\n");
     clock_t t;
     t = clock();
     process6();
     t = clock() - t;
     double time_taken = ((double)t) / CLOCKS_PER_SEC; // in seconds
 
-    printf("process2() took %f seconds to execute \n", time_taken);
+    printf("process() took %f miliseconds to execute \n", time_taken*1000);
     return 0;
     // pid_t pid;
     // printf("This is P1 (%d), child of PPID=%d\n",getpid(),getppid());
